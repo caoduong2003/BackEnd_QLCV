@@ -1,0 +1,329 @@
+{
+  "collectionName": "users",
+  "description": "Collection quản lý người dùng và phân quyền",
+  "schema": {
+    "_id": {
+      "type": "ObjectId",
+      "description": "ID duy nhất của người dùng"
+    },
+    "employeeCode": {
+      "type": "String",
+      "required": true,
+      "unique": true,
+      "description": "Mã nhân viên",
+      "example": "NV001"
+    },
+    "username": {
+      "type": "String",
+      "required": true,
+      "unique": true,
+      "description": "Tên đăng nhập",
+      "example": "nguyenvana"
+    },
+    "email": {
+      "type": "String",
+      "required": true,
+      "unique": true,
+      "description": "Email người dùng",
+      "validation": "Email format"
+    },
+    "password": {
+      "type": "String",
+      "required": true,
+      "description": "Mật khẩu đã mã hóa (bcrypt)"
+    },
+    "personalInfo": {
+      "type": "Object",
+      "required": true,
+      "properties": {
+        "fullName": {
+          "type": "String",
+          "required": true,
+          "description": "Họ và tên đầy đủ"
+        },
+        "firstName": {
+          "type": "String",
+          "description": "Tên"
+        },
+        "lastName": {
+          "type": "String",
+          "description": "Họ"
+        },
+        "dateOfBirth": {
+          "type": "Date",
+          "description": "Ngày sinh"
+        },
+        "gender": {
+          "type": "String",
+          "enum": ["male", "female", "other"],
+          "description": "Giới tính"
+        },
+        "idCard": {
+          "type": "String",
+          "description": "Số CCCD/CMND"
+        },
+        "phoneNumber": {
+          "type": "String",
+          "required": true,
+          "description": "Số điện thoại"
+        },
+        "alternativePhone": {
+          "type": "String",
+          "description": "Số điện thoại phụ"
+        },
+        "address": {
+          "type": "Object",
+          "properties": {
+            "street": {"type": "String"},
+            "ward": {"type": "String"},
+            "district": {"type": "String"},
+            "city": {"type": "String"},
+            "zipCode": {"type": "String"}
+          }
+        }
+      }
+    },
+    "role": {
+      "type": "String",
+      "required": true,
+      "enum": ["sp_admin", "admin", "employee", "manager", "support"],
+      "description": "Vai trò người dùng trong hệ thống"
+    },
+    "permissions": {
+      "type": "Array",
+      "description": "Danh sách quyền hạn chi tiết",
+      "items": {
+        "type": "String",
+        "enum": [
+          "hospitals.create",
+          "hospitals.read",
+          "hospitals.update",
+          "hospitals.delete",
+          "devices.create",
+          "devices.read",
+          "devices.update",
+          "devices.delete",
+          "users.create",
+          "users.read",
+          "users.update",
+          "users.delete",
+          "tasks.create",
+          "tasks.read",
+          "tasks.update",
+          "tasks.delete",
+          "tasks.assign",
+          "reports.view",
+          "reports.export",
+          "system.config"
+        ]
+      }
+    },
+    "department": {
+      "type": "String",
+      "description": "Phòng ban",
+      "enum": ["IT", "Sales", "Support", "Management", "Operations", "Technical"]
+    },
+    "position": {
+      "type": "String",
+      "description": "Chức vụ",
+      "example": "Technical Support Engineer"
+    },
+    "assignedHospitals": {
+      "type": "Array",
+      "description": "Danh sách bệnh viện được phân công (reference đến collection hospitals)",
+      "items": {
+        "type": "ObjectId",
+        "ref": "hospitals"
+      }
+    },
+    "workingArea": {
+      "type": "Object",
+      "description": "Khu vực làm việc",
+      "properties": {
+        "regions": {
+          "type": "Array",
+          "items": {"type": "String"},
+          "description": "Danh sách khu vực (Miền Bắc, Miền Trung, Miền Nam)"
+        },
+        "cities": {
+          "type": "Array",
+          "items": {"type": "String"},
+          "description": "Danh sách tỉnh/thành phố phụ trách"
+        }
+      }
+    },
+    "skills": {
+      "type": "Array",
+      "items": {"type": "String"},
+      "description": "Danh sách kỹ năng",
+      "example": ["Hardware Installation", "Software Support", "Customer Service"]
+    },
+    "certifications": {
+      "type": "Array",
+      "description": "Chứng chỉ chuyên môn",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "name": {"type": "String"},
+          "issuer": {"type": "String"},
+          "issueDate": {"type": "Date"},
+          "expiryDate": {"type": "Date"},
+          "certificateNumber": {"type": "String"}
+        }
+      }
+    },
+    "workSchedule": {
+      "type": "Object",
+      "properties": {
+        "workDays": {
+          "type": "Array",
+          "items": {"type": "String"},
+          "description": "Ngày làm việc trong tuần",
+          "example": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+        },
+        "workHours": {
+          "type": "Object",
+          "properties": {
+            "startTime": {"type": "String", "example": "08:00"},
+            "endTime": {"type": "String", "example": "17:00"}
+          }
+        },
+        "overtime": {
+          "type": "Boolean",
+          "default": false,
+          "description": "Có thể làm thêm giờ"
+        }
+      }
+    },
+    "employmentInfo": {
+      "type": "Object",
+      "properties": {
+        "joinDate": {
+          "type": "Date",
+          "description": "Ngày vào làm"
+        },
+        "contractType": {
+          "type": "String",
+          "enum": ["fulltime", "parttime", "contract", "internship"],
+          "description": "Loại hợp đồng"
+        },
+        "salary": {
+          "type": "Number",
+          "description": "Mức lương (VNĐ)"
+        },
+        "manager": {
+          "type": "ObjectId",
+          "ref": "users",
+          "description": "Quản lý trực tiếp"
+        }
+      }
+    },
+    "accountSettings": {
+      "type": "Object",
+      "properties": {
+        "language": {
+          "type": "String",
+          "default": "vi",
+          "enum": ["vi", "en"],
+          "description": "Ngôn ngữ hiển thị"
+        },
+        "timezone": {
+          "type": "String",
+          "default": "Asia/Ho_Chi_Minh"
+        },
+        "notifications": {
+          "type": "Object",
+          "properties": {
+            "email": {"type": "Boolean", "default": true},
+            "sms": {"type": "Boolean", "default": false},
+            "push": {"type": "Boolean", "default": true}
+          }
+        },
+        "twoFactorAuth": {
+          "type": "Boolean",
+          "default": false,
+          "description": "Xác thực 2 lớp"
+        }
+      }
+    },
+    "status": {
+      "type": "String",
+      "enum": ["active", "inactive", "suspended", "pending"],
+      "default": "active",
+      "description": "Trạng thái tài khoản"
+    },
+    "lastLogin": {
+      "type": "Date",
+      "description": "Lần đăng nhập cuối"
+    },
+    "loginHistory": {
+      "type": "Array",
+      "description": "Lịch sử đăng nhập (giới hạn 10 lần gần nhất)",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "loginTime": {"type": "Date"},
+          "ipAddress": {"type": "String"},
+          "userAgent": {"type": "String"},
+          "location": {"type": "String"}
+        }
+      }
+    },
+    "avatar": {
+      "type": "String",
+      "description": "URL ảnh đại diện"
+    },
+    "notes": {
+      "type": "String",
+      "description": "Ghi chú"
+    },
+    "metadata": {
+      "type": "Object",
+      "properties": {
+        "createdBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "createdAt": {
+          "type": "Date",
+          "default": "Date.now"
+        },
+        "updatedBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "updatedAt": {
+          "type": "Date",
+          "default": "Date.now"
+        }
+      }
+    }
+  },
+  "indexes": [
+    {
+      "fields": {"employeeCode": 1},
+      "options": {"unique": true}
+    },
+    {
+      "fields": {"username": 1},
+      "options": {"unique": true}
+    },
+    {
+      "fields": {"email": 1},
+      "options": {"unique": true}
+    },
+    {
+      "fields": {"role": 1}
+    },
+    {
+      "fields": {"department": 1}
+    },
+    {
+      "fields": {"personalInfo.fullName": "text"},
+      "options": {"name": "user_text_search"}
+    },
+    {
+      "fields": {"status": 1}
+    }
+  ]
+}

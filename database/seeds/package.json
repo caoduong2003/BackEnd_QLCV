@@ -1,0 +1,29 @@
+{
+  "name": "database-seeds",
+  "version": "1.0.0",
+  "description": "Seed data for Task Management CRM database",
+  "main": "seed-data.js",
+  "scripts": {
+    "seed": "node seed-data.js",
+    "seed:dev": "NODE_ENV=development node seed-data.js",
+    "seed:prod": "NODE_ENV=production node seed-data.js",
+    "validate": "node -e \"const {validateSeedData} = require('./seed-data'); validateSeedData();\""
+  },
+  "dependencies": {
+    "mongodb": "^6.3.0",
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "keywords": [
+    "mongodb",
+    "seed",
+    "database",
+    "crm",
+    "task-management"
+  ],
+  "author": "",
+  "license": "MIT"
+}

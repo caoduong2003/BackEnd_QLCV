@@ -1,0 +1,402 @@
+{
+  "collectionName": "devices",
+  "description": "Collection quản lý thiết bị phần cứng KIOSK",
+  "schema": {
+    "_id": {
+      "type": "ObjectId",
+      "description": "ID duy nhất của thiết bị"
+    },
+    "deviceCode": {
+      "type": "String",
+      "required": true,
+      "unique": true,
+      "description": "Mã thiết bị",
+      "example": "KIOSK-001"
+    },
+    "serialNumber": {
+      "type": "String",
+      "required": true,
+      "unique": true,
+      "description": "Số serial của thiết bị"
+    },
+    "deviceType": {
+      "type": "String",
+      "required": true,
+      "enum": ["KIOSK_32inch", "KIOSK_27inch", "KIOSK_22inch", "Tablet", "Other"],
+      "description": "Loại thiết bị"
+    },
+    "manufacturer": {
+      "type": "Object",
+      "properties": {
+        "name": {
+          "type": "String",
+          "description": "Tên nhà sản xuất"
+        },
+        "model": {
+          "type": "String",
+          "description": "Model thiết bị"
+        },
+        "country": {
+          "type": "String",
+          "description": "Xuất xứ"
+        }
+      }
+    },
+    "specifications": {
+      "type": "Object",
+      "description": "Thông số kỹ thuật",
+      "properties": {
+        "screenSize": {
+          "type": "String",
+          "description": "Kích thước màn hình",
+          "example": "32 inch"
+        },
+        "resolution": {
+          "type": "String",
+          "description": "Độ phân giải",
+          "example": "1920x1080"
+        },
+        "touchScreen": {
+          "type": "Boolean",
+          "default": true,
+          "description": "Có màn hình cảm ứng"
+        },
+        "processor": {
+          "type": "String",
+          "description": "CPU",
+          "example": "Intel Core i5-10400"
+        },
+        "ram": {
+          "type": "String",
+          "description": "Dung lượng RAM",
+          "example": "8GB DDR4"
+        },
+        "storage": {
+          "type": "String",
+          "description": "Dung lượng lưu trữ",
+          "example": "256GB SSD"
+        },
+        "operatingSystem": {
+          "type": "String",
+          "description": "Hệ điều hành",
+          "example": "Windows 10 Pro"
+        },
+        "connectivity": {
+          "type": "Object",
+          "properties": {
+            "wifi": {"type": "Boolean", "default": true},
+            "ethernet": {"type": "Boolean", "default": true},
+            "bluetooth": {"type": "Boolean", "default": false},
+            "usb": {"type": "String", "example": "4x USB 3.0"},
+            "hdmi": {"type": "Boolean", "default": true}
+          }
+        },
+        "peripherals": {
+          "type": "Array",
+          "items": {"type": "String"},
+          "description": "Thiết bị ngoại vi",
+          "example": ["Camera", "Card Reader", "Printer", "Barcode Scanner"]
+        }
+      }
+    },
+    "softwareInfo": {
+      "type": "Object",
+      "properties": {
+        "installedSoftware": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "name": {"type": "String"},
+              "version": {"type": "String"},
+              "license": {"type": "String"},
+              "installedDate": {"type": "Date"}
+            }
+          }
+        },
+        "kioskApplication": {
+          "type": "Object",
+          "properties": {
+            "appName": {"type": "String"},
+            "appVersion": {"type": "String"},
+            "lastUpdate": {"type": "Date"}
+          }
+        }
+      }
+    },
+    "hospitalId": {
+      "type": "ObjectId",
+      "ref": "hospitals",
+      "description": "Bệnh viện được lắp đặt thiết bị"
+    },
+    "location": {
+      "type": "Object",
+      "description": "Vị trí lắp đặt chi tiết",
+      "properties": {
+        "department": {
+          "type": "String",
+          "description": "Khoa/Phòng",
+          "example": "Khoa Khám bệnh"
+        },
+        "floor": {
+          "type": "String",
+          "description": "Tầng",
+          "example": "Tầng 1"
+        },
+        "room": {
+          "type": "String",
+          "description": "Phòng",
+          "example": "Phòng chờ A"
+        },
+        "position": {
+          "type": "String",
+          "description": "Vị trí cụ thể",
+          "example": "Cạnh quầy lễ tân"
+        },
+        "coordinates": {
+          "type": "Object",
+          "properties": {
+            "latitude": {"type": "Number"},
+            "longitude": {"type": "Number"}
+          }
+        }
+      }
+    },
+    "purchaseInfo": {
+      "type": "Object",
+      "properties": {
+        "purchaseDate": {
+          "type": "Date",
+          "description": "Ngày mua"
+        },
+        "supplier": {
+          "type": "String",
+          "description": "Nhà cung cấp"
+        },
+        "purchasePrice": {
+          "type": "Number",
+          "description": "Giá mua (VNĐ)"
+        },
+        "invoiceNumber": {
+          "type": "String",
+          "description": "Số hóa đơn"
+        },
+        "warrantyPeriod": {
+          "type": "Number",
+          "description": "Thời gian bảo hành (tháng)"
+        },
+        "warrantyEndDate": {
+          "type": "Date",
+          "description": "Ngày hết bảo hành"
+        }
+      }
+    },
+    "installationInfo": {
+      "type": "Object",
+      "properties": {
+        "installationDate": {
+          "type": "Date",
+          "description": "Ngày lắp đặt"
+        },
+        "installedBy": {
+          "type": "ObjectId",
+          "ref": "users",
+          "description": "Người lắp đặt"
+        },
+        "installationNotes": {
+          "type": "String",
+          "description": "Ghi chú lắp đặt"
+        },
+        "acceptanceDate": {
+          "type": "Date",
+          "description": "Ngày nghiệm thu"
+        },
+        "acceptanceDocument": {
+          "type": "String",
+          "description": "Link tài liệu nghiệm thu"
+        }
+      }
+    },
+    "maintenanceSchedule": {
+      "type": "Object",
+      "properties": {
+        "frequency": {
+          "type": "String",
+          "enum": ["weekly", "monthly", "quarterly", "yearly"],
+          "description": "Tần suất bảo trì"
+        },
+        "lastMaintenanceDate": {
+          "type": "Date",
+          "description": "Ngày bảo trì gần nhất"
+        },
+        "nextMaintenanceDate": {
+          "type": "Date",
+          "description": "Ngày bảo trì tiếp theo"
+        },
+        "maintenanceHistory": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "date": {"type": "Date"},
+              "type": {"type": "String", "enum": ["preventive", "corrective", "upgrade"]},
+              "description": {"type": "String"},
+              "performedBy": {"type": "ObjectId", "ref": "users"},
+              "cost": {"type": "Number"},
+              "parts": {"type": "Array", "items": {"type": "String"}}
+            }
+          }
+        }
+      }
+    },
+    "networkInfo": {
+      "type": "Object",
+      "properties": {
+        "ipAddress": {
+          "type": "String",
+          "description": "Địa chỉ IP"
+        },
+        "macAddress": {
+          "type": "String",
+          "description": "Địa chỉ MAC"
+        },
+        "hostname": {
+          "type": "String",
+          "description": "Tên máy trong mạng"
+        },
+        "domain": {
+          "type": "String",
+          "description": "Domain"
+        },
+        "vpnConfig": {
+          "type": "Object",
+          "properties": {
+            "enabled": {"type": "Boolean"},
+            "server": {"type": "String"},
+            "protocol": {"type": "String"}
+          }
+        }
+      }
+    },
+    "monitoring": {
+      "type": "Object",
+      "properties": {
+        "isMonitored": {
+          "type": "Boolean",
+          "default": true,
+          "description": "Có theo dõi từ xa"
+        },
+        "monitoringUrl": {
+          "type": "String",
+          "description": "URL giám sát"
+        },
+        "lastHeartbeat": {
+          "type": "Date",
+          "description": "Thời điểm ping cuối cùng"
+        },
+        "uptime": {
+          "type": "Number",
+          "description": "Thời gian hoạt động (giờ)"
+        },
+        "healthStatus": {
+          "type": "String",
+          "enum": ["healthy", "warning", "critical", "offline"],
+          "description": "Tình trạng sức khỏe thiết bị"
+        }
+      }
+    },
+    "status": {
+      "type": "String",
+      "enum": ["active", "inactive", "maintenance", "broken", "retired"],
+      "default": "active",
+      "required": true,
+      "description": "Trạng thái hoạt động"
+    },
+    "assignedTechnician": {
+      "type": "ObjectId",
+      "ref": "users",
+      "description": "Kỹ thuật viên phụ trách"
+    },
+    "qrCode": {
+      "type": "String",
+      "description": "Mã QR của thiết bị"
+    },
+    "images": {
+      "type": "Array",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "url": {"type": "String"},
+          "caption": {"type": "String"},
+          "uploadedDate": {"type": "Date"}
+        }
+      },
+      "description": "Hình ảnh thiết bị"
+    },
+    "documents": {
+      "type": "Array",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "name": {"type": "String"},
+          "url": {"type": "String"},
+          "type": {"type": "String", "enum": ["manual", "warranty", "invoice", "report", "other"]},
+          "uploadedDate": {"type": "Date"}
+        }
+      },
+      "description": "Tài liệu liên quan"
+    },
+    "tags": {
+      "type": "Array",
+      "items": {"type": "String"},
+      "description": "Tags để phân loại"
+    },
+    "notes": {
+      "type": "String",
+      "description": "Ghi chú"
+    },
+    "metadata": {
+      "type": "Object",
+      "properties": {
+        "createdBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "createdAt": {
+          "type": "Date",
+          "default": "Date.now"
+        },
+        "updatedBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "updatedAt": {
+          "type": "Date",
+          "default": "Date.now"
+        }
+      }
+    }
+  },
+  "indexes": [
+    {
+      "fields": {"deviceCode": 1},
+      "options": {"unique": true}
+    },
+    {
+      "fields": {"serialNumber": 1},
+      "options": {"unique": true}
+    },
+    {
+      "fields": {"hospitalId": 1}
+    },
+    {
+      "fields": {"deviceType": 1}
+    },
+    {
+      "fields": {"status": 1}
+    },
+    {
+      "fields": {"assignedTechnician": 1}
+    }
+  ]
+}

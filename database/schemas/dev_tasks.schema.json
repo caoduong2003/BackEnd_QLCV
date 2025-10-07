@@ -1,0 +1,596 @@
+{
+  "collectionName": "dev_tasks",
+  "description": "Collection quản lý yêu cầu task cho dev team",
+  "schema": {
+    "_id": {
+      "type": "ObjectId",
+      "description": "ID duy nhất của task"
+    },
+    "taskCode": {
+      "type": "String",
+      "required": true,
+      "unique": true,
+      "description": "Mã task",
+      "example": "TASK-2024-001"
+    },
+    "title": {
+      "type": "String",
+      "required": true,
+      "description": "Tiêu đề task",
+      "example": "Phát triển tính năng đăng ký khám online"
+    },
+    "description": {
+      "type": "String",
+      "required": true,
+      "description": "Mô tả chi tiết yêu cầu"
+    },
+    "taskType": {
+      "type": "String",
+      "required": true,
+      "enum": ["feature", "bug", "improvement", "hotfix", "refactor", "documentation", "research", "testing"],
+      "description": "Loại task"
+    },
+    "requester": {
+      "type": "Object",
+      "required": true,
+      "description": "Người yêu cầu",
+      "properties": {
+        "userId": {
+          "type": "ObjectId",
+          "ref": "users",
+          "required": true
+        },
+        "userName": {
+          "type": "String"
+        },
+        "department": {
+          "type": "String"
+        },
+        "requestDate": {
+          "type": "Date",
+          "default": "Date.now"
+        }
+      }
+    },
+    "relatedHospital": {
+      "type": "Object",
+      "description": "Bệnh viện liên quan (nếu có)",
+      "properties": {
+        "hospitalId": {
+          "type": "ObjectId",
+          "ref": "hospitals"
+        },
+        "hospitalName": {
+          "type": "String"
+        },
+        "department": {
+          "type": "String",
+          "description": "Khoa/Phòng yêu cầu"
+        }
+      }
+    },
+    "relatedDevice": {
+      "type": "Object",
+      "description": "Thiết bị liên quan (nếu có)",
+      "properties": {
+        "deviceId": {
+          "type": "ObjectId",
+          "ref": "devices"
+        },
+        "deviceCode": {
+          "type": "String"
+        },
+        "deviceType": {
+          "type": "String"
+        }
+      }
+    },
+    "priority": {
+      "type": "String",
+      "required": true,
+      "enum": ["low", "medium", "high", "urgent", "critical"],
+      "default": "medium",
+      "description": "Mức độ ưu tiên"
+    },
+    "severity": {
+      "type": "String",
+      "enum": ["minor", "major", "critical", "blocker"],
+      "description": "Mức độ nghiêm trọng (cho bug)"
+    },
+    "status": {
+      "type": "String",
+      "required": true,
+      "enum": [
+        "draft",
+        "submitted",
+        "reviewing",
+        "approved",
+        "rejected",
+        "assigned",
+        "in_progress",
+        "dev_complete",
+        "testing",
+        "uat",
+        "ready_deploy",
+        "deployed",
+        "completed",
+        "cancelled",
+        "on_hold"
+      ],
+      "default": "draft",
+      "description": "Trạng thái task"
+    },
+    "requirements": {
+      "type": "Object",
+      "description": "Yêu cầu chi tiết",
+      "properties": {
+        "functionalRequirements": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "id": {"type": "String"},
+              "requirement": {"type": "String"},
+              "priority": {"type": "String", "enum": ["must_have", "should_have", "nice_to_have"]},
+              "completed": {"type": "Boolean", "default": false}
+            }
+          }
+        },
+        "nonFunctionalRequirements": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "category": {"type": "String", "enum": ["performance", "security", "usability", "compatibility"]},
+              "requirement": {"type": "String"}
+            }
+          }
+        },
+        "acceptanceCriteria": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "criteria": {"type": "String"},
+              "verified": {"type": "Boolean", "default": false},
+              "verifiedBy": {"type": "ObjectId", "ref": "users"},
+              "verifiedDate": {"type": "Date"}
+            }
+          }
+        },
+        "mockups": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "name": {"type": "String"},
+              "url": {"type": "String"},
+              "description": {"type": "String"}
+            }
+          }
+        }
+      }
+    },
+    "assignment": {
+      "type": "Object",
+      "description": "Phân công task",
+      "properties": {
+        "assignedTo": {
+          "type": "ObjectId",
+          "ref": "users",
+          "description": "Developer được phân công chính"
+        },
+        "assignedTeam": {
+          "type": "String",
+          "description": "Team phụ trách"
+        },
+        "assignedDate": {
+          "type": "Date"
+        },
+        "assignedBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "collaborators": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "userId": {"type": "ObjectId", "ref": "users"},
+              "role": {"type": "String", "enum": ["developer", "reviewer", "tester", "designer"]},
+              "joinedDate": {"type": "Date"}
+            }
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "Object",
+      "required": true,
+      "properties": {
+        "requestedDeadline": {
+          "type": "Date",
+          "description": "Deadline mong muốn từ người yêu cầu"
+        },
+        "estimatedStartDate": {
+          "type": "Date",
+          "description": "Ngày dự kiến bắt đầu"
+        },
+        "estimatedEndDate": {
+          "type": "Date",
+          "description": "Ngày dự kiến hoàn thành"
+        },
+        "actualStartDate": {
+          "type": "Date",
+          "description": "Ngày bắt đầu thực tế"
+        },
+        "actualEndDate": {
+          "type": "Date",
+          "description": "Ngày hoàn thành thực tế"
+        },
+        "estimatedHours": {
+          "type": "Number",
+          "description": "Số giờ ước tính"
+        },
+        "actualHours": {
+          "type": "Number",
+          "description": "Số giờ thực tế"
+        }
+      }
+    },
+    "development": {
+      "type": "Object",
+      "description": "Thông tin phát triển",
+      "properties": {
+        "repository": {
+          "type": "String",
+          "description": "Repository URL"
+        },
+        "branch": {
+          "type": "String",
+          "description": "Branch name"
+        },
+        "commits": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "hash": {"type": "String"},
+              "message": {"type": "String"},
+              "author": {"type": "String"},
+              "date": {"type": "Date"}
+            }
+          }
+        },
+        "pullRequests": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "prNumber": {"type": "String"},
+              "prUrl": {"type": "String"},
+              "title": {"type": "String"},
+              "status": {"type": "String", "enum": ["draft", "open", "merged", "closed"]},
+              "createdDate": {"type": "Date"},
+              "mergedDate": {"type": "Date"}
+            }
+          }
+        },
+        "techStack": {
+          "type": "Array",
+          "items": {"type": "String"},
+          "description": "Công nghệ sử dụng"
+        },
+        "architecture": {
+          "type": "String",
+          "description": "Kiến trúc/Pattern áp dụng"
+        },
+        "dependencies": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "name": {"type": "String"},
+              "version": {"type": "String"},
+              "type": {"type": "String", "enum": ["library", "framework", "api", "service"]}
+            }
+          }
+        }
+      }
+    },
+    "testing": {
+      "type": "Object",
+      "description": "Thông tin testing",
+      "properties": {
+        "testPlan": {
+          "type": "String",
+          "description": "Kế hoạch test"
+        },
+        "testCases": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "caseId": {"type": "String"},
+              "scenario": {"type": "String"},
+              "expectedResult": {"type": "String"},
+              "actualResult": {"type": "String"},
+              "status": {"type": "String", "enum": ["pending", "passed", "failed", "skipped"]},
+              "testedBy": {"type": "ObjectId", "ref": "users"},
+              "testedDate": {"type": "Date"}
+            }
+          }
+        },
+        "bugs": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "bugId": {"type": "String"},
+              "description": {"type": "String"},
+              "severity": {"type": "String", "enum": ["minor", "major", "critical"]},
+              "status": {"type": "String", "enum": ["open", "in_progress", "resolved", "closed", "reopened"]},
+              "foundBy": {"type": "ObjectId", "ref": "users"},
+              "foundDate": {"type": "Date"},
+              "resolvedBy": {"type": "ObjectId", "ref": "users"},
+              "resolvedDate": {"type": "Date"}
+            }
+          }
+        },
+        "testEnvironment": {
+          "type": "String",
+          "description": "Môi trường test"
+        },
+        "testCoverage": {
+          "type": "Number",
+          "description": "Độ phủ test (%)"
+        }
+      }
+    },
+    "deployment": {
+      "type": "Object",
+      "description": "Thông tin triển khai",
+      "properties": {
+        "environments": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "name": {"type": "String", "enum": ["development", "staging", "uat", "production"]},
+              "url": {"type": "String"},
+              "deployedVersion": {"type": "String"},
+              "deployedDate": {"type": "Date"},
+              "deployedBy": {"type": "ObjectId", "ref": "users"},
+              "status": {"type": "String", "enum": ["pending", "deployed", "failed", "rolled_back"]}
+            }
+          }
+        },
+        "releaseNotes": {
+          "type": "String",
+          "description": "Release notes"
+        },
+        "rollbackPlan": {
+          "type": "String",
+          "description": "Kế hoạch rollback"
+        }
+      }
+    },
+    "review": {
+      "type": "Object",
+      "description": "Thông tin review",
+      "properties": {
+        "codeReviews": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "reviewer": {"type": "ObjectId", "ref": "users"},
+              "reviewDate": {"type": "Date"},
+              "status": {"type": "String", "enum": ["pending", "approved", "rejected", "needs_changes"]},
+              "comments": {"type": "String"},
+              "rating": {"type": "Number", "min": 1, "max": 5}
+            }
+          }
+        },
+        "qualityMetrics": {
+          "type": "Object",
+          "properties": {
+            "codeQuality": {"type": "Number", "min": 0, "max": 100},
+            "performance": {"type": "Number", "min": 0, "max": 100},
+            "security": {"type": "Number", "min": 0, "max": 100},
+            "maintainability": {"type": "Number", "min": 0, "max": 100}
+          }
+        }
+      }
+    },
+    "communication": {
+      "type": "Array",
+      "description": "Lịch sử trao đổi về task",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "type": {"type": "String", "enum": ["comment", "question", "answer", "update", "approval"]},
+          "content": {"type": "String"},
+          "author": {"type": "ObjectId", "ref": "users"},
+          "date": {"type": "Date"},
+          "attachments": {
+            "type": "Array",
+            "items": {
+              "type": "Object",
+              "properties": {
+                "name": {"type": "String"},
+                "url": {"type": "String"}
+              }
+            }
+          },
+          "mentions": {
+            "type": "Array",
+            "items": {"type": "ObjectId", "ref": "users"}
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "Array",
+      "description": "Các task phụ thuộc",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "taskId": {"type": "ObjectId", "ref": "dev_tasks"},
+          "dependencyType": {"type": "String", "enum": ["blocks", "blocked_by", "relates_to"]},
+          "description": {"type": "String"}
+        }
+      }
+    },
+    "subtasks": {
+      "type": "Array",
+      "description": "Các subtask",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "title": {"type": "String"},
+          "description": {"type": "String"},
+          "assignee": {"type": "ObjectId", "ref": "users"},
+          "status": {"type": "String", "enum": ["pending", "in_progress", "completed", "cancelled"]},
+          "estimatedHours": {"type": "Number"},
+          "actualHours": {"type": "Number"},
+          "completedDate": {"type": "Date"}
+        }
+      }
+    },
+    "attachments": {
+      "type": "Array",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "fileName": {"type": "String"},
+          "fileUrl": {"type": "String"},
+          "fileType": {"type": "String"},
+          "fileSize": {"type": "Number"},
+          "uploadedBy": {"type": "ObjectId", "ref": "users"},
+          "uploadedAt": {"type": "Date"},
+          "description": {"type": "String"}
+        }
+      }
+    },
+    "feedback": {
+      "type": "Object",
+      "description": "Phản hồi sau khi hoàn thành",
+      "properties": {
+        "satisfaction": {
+          "type": "Number",
+          "min": 1,
+          "max": 5,
+          "description": "Mức độ hài lòng"
+        },
+        "comments": {
+          "type": "String",
+          "description": "Nhận xét"
+        },
+        "providedBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "providedDate": {
+          "type": "Date"
+        }
+      }
+    },
+    "tags": {
+      "type": "Array",
+      "items": {"type": "String"},
+      "description": "Tags để phân loại"
+    },
+    "labels": {
+      "type": "Array",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "name": {"type": "String"},
+          "color": {"type": "String"}
+        }
+      },
+      "description": "Labels để đánh dấu"
+    },
+    "version": {
+      "type": "String",
+      "description": "Phiên bản sản phẩm liên quan"
+    },
+    "estimatedCost": {
+      "type": "Number",
+      "description": "Chi phí ước tính (VNĐ)"
+    },
+    "actualCost": {
+      "type": "Number",
+      "description": "Chi phí thực tế (VNĐ)"
+    },
+    "notes": {
+      "type": "String",
+      "description": "Ghi chú thêm"
+    },
+    "metadata": {
+      "type": "Object",
+      "properties": {
+        "createdBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "createdAt": {
+          "type": "Date",
+          "default": "Date.now"
+        },
+        "updatedBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "updatedAt": {
+          "type": "Date",
+          "default": "Date.now"
+        },
+        "viewCount": {
+          "type": "Number",
+          "default": 0,
+          "description": "Số lượt xem"
+        },
+        "lastViewedBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "lastViewedAt": {
+          "type": "Date"
+        }
+      }
+    }
+  },
+  "indexes": [
+    {
+      "fields": {"taskCode": 1},
+      "options": {"unique": true}
+    },
+    {
+      "fields": {"status": 1}
+    },
+    {
+      "fields": {"priority": 1}
+    },
+    {
+      "fields": {"taskType": 1}
+    },
+    {
+      "fields": {"requester.userId": 1}
+    },
+    {
+      "fields": {"assignment.assignedTo": 1}
+    },
+    {
+      "fields": {"relatedHospital.hospitalId": 1}
+    },
+    {
+      "fields": {"timeline.requestedDeadline": 1}
+    },
+    {
+      "fields": {"title": "text", "description": "text"},
+      "options": {"name": "task_text_search"}
+    }
+  ]
+}

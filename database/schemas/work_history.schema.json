@@ -1,0 +1,488 @@
+{
+  "collectionName": "work_history",
+  "description": "Collection lưu trữ lịch sử làm việc và hoạt động",
+  "schema": {
+    "_id": {
+      "type": "ObjectId",
+      "description": "ID duy nhất của lịch sử"
+    },
+    "historyType": {
+      "type": "String",
+      "required": true,
+      "enum": [
+        "task_created",
+        "task_updated",
+        "task_completed",
+        "status_changed",
+        "assignee_changed",
+        "comment_added",
+        "file_uploaded",
+        "meeting_scheduled",
+        "meeting_completed",
+        "device_installed",
+        "device_maintained",
+        "issue_reported",
+        "issue_resolved",
+        "training_conducted",
+        "contract_signed",
+        "payment_made"
+      ],
+      "description": "Loại sự kiện lịch sử"
+    },
+    "relatedEntities": {
+      "type": "Array",
+      "required": true,
+      "description": "Các đối tượng liên quan",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "entityType": {
+            "type": "String",
+            "required": true,
+            "enum": ["hospital", "user", "device", "task", "work_status"],
+            "description": "Loại đối tượng"
+          },
+          "entityId": {
+            "type": "ObjectId",
+            "required": true,
+            "description": "ID của đối tượng"
+          },
+          "entityName": {
+            "type": "String",
+            "description": "Tên đối tượng để hiển thị nhanh"
+          }
+        }
+      }
+    },
+    "action": {
+      "type": "Object",
+      "required": true,
+      "properties": {
+        "actionName": {
+          "type": "String",
+          "required": true,
+          "description": "Tên hành động",
+          "example": "Cập nhật trạng thái"
+        },
+        "actionDescription": {
+          "type": "String",
+          "description": "Mô tả chi tiết hành động"
+        },
+        "performedBy": {
+          "type": "ObjectId",
+          "ref": "users",
+          "required": true,
+          "description": "Người thực hiện"
+        },
+        "performedAt": {
+          "type": "Date",
+          "required": true,
+          "default": "Date.now",
+          "description": "Thời gian thực hiện"
+        },
+        "duration": {
+          "type": "Number",
+          "description": "Thời gian thực hiện (phút)"
+        }
+      }
+    },
+    "changes": {
+      "type": "Object",
+      "description": "Chi tiết thay đổi",
+      "properties": {
+        "fieldChanges": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "fieldName": {
+                "type": "String",
+                "description": "Tên trường thay đổi"
+              },
+              "oldValue": {
+                "type": "Mixed",
+                "description": "Giá trị cũ"
+              },
+              "newValue": {
+                "type": "Mixed",
+                "description": "Giá trị mới"
+              },
+              "changeType": {
+                "type": "String",
+                "enum": ["added", "modified", "deleted"],
+                "description": "Loại thay đổi"
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "String",
+          "description": "Tóm tắt thay đổi"
+        }
+      }
+    },
+    "workDetails": {
+      "type": "Object",
+      "description": "Chi tiết công việc",
+      "properties": {
+        "workType": {
+          "type": "String",
+          "enum": ["development", "support", "installation", "maintenance", "training", "meeting", "documentation"],
+          "description": "Loại công việc"
+        },
+        "workLocation": {
+          "type": "String",
+          "enum": ["office", "hospital", "remote", "onsite"],
+          "description": "Địa điểm làm việc"
+        },
+        "hospital": {
+          "type": "Object",
+          "properties": {
+            "hospitalId": {
+              "type": "ObjectId",
+              "ref": "hospitals"
+            },
+            "hospitalName": {
+              "type": "String"
+            },
+            "department": {
+              "type": "String"
+            }
+          }
+        },
+        "devices": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "deviceId": {
+                "type": "ObjectId",
+                "ref": "devices"
+              },
+              "deviceCode": {
+                "type": "String"
+              },
+              "actionPerformed": {
+                "type": "String"
+              }
+            }
+          }
+        },
+        "participants": {
+          "type": "Array",
+          "description": "Người tham gia",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "userId": {
+                "type": "ObjectId",
+                "ref": "users"
+              },
+              "userName": {
+                "type": "String"
+              },
+              "role": {
+                "type": "String"
+              }
+            }
+          }
+        }
+      }
+    },
+    "taskInfo": {
+      "type": "Object",
+      "description": "Thông tin task (nếu liên quan)",
+      "properties": {
+        "taskId": {
+          "type": "ObjectId",
+          "ref": "dev_tasks"
+        },
+        "taskTitle": {
+          "type": "String"
+        },
+        "taskStatus": {
+          "type": "String"
+        },
+        "priority": {
+          "type": "String"
+        }
+      }
+    },
+    "communicationLog": {
+      "type": "Object",
+      "description": "Log trao đổi/liên lạc",
+      "properties": {
+        "method": {
+          "type": "String",
+          "enum": ["email", "phone", "meeting", "chat", "ticket", "direct"],
+          "description": "Phương thức liên lạc"
+        },
+        "subject": {
+          "type": "String",
+          "description": "Chủ đề"
+        },
+        "content": {
+          "type": "String",
+          "description": "Nội dung trao đổi"
+        },
+        "recipients": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "name": {"type": "String"},
+              "email": {"type": "String"},
+              "phone": {"type": "String"}
+            }
+          }
+        },
+        "attachments": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "name": {"type": "String"},
+              "url": {"type": "String"},
+              "size": {"type": "Number"}
+            }
+          }
+        }
+      }
+    },
+    "technicalDetails": {
+      "type": "Object",
+      "description": "Chi tiết kỹ thuật (cho công việc DEV)",
+      "properties": {
+        "codeChanges": {
+          "type": "Object",
+          "properties": {
+            "repository": {"type": "String"},
+            "branch": {"type": "String"},
+            "commitHash": {"type": "String"},
+            "filesChanged": {"type": "Number"},
+            "linesAdded": {"type": "Number"},
+            "linesRemoved": {"type": "Number"}
+          }
+        },
+        "deploymentInfo": {
+          "type": "Object",
+          "properties": {
+            "environment": {"type": "String", "enum": ["development", "staging", "production"]},
+            "version": {"type": "String"},
+            "deployedBy": {"type": "ObjectId", "ref": "users"},
+            "deploymentTime": {"type": "Date"}
+          }
+        },
+        "testingInfo": {
+          "type": "Object",
+          "properties": {
+            "testType": {"type": "String", "enum": ["unit", "integration", "system", "uat"]},
+            "testResults": {"type": "String", "enum": ["passed", "failed", "partial"]},
+            "testCoverage": {"type": "Number"},
+            "issuesFound": {"type": "Number"}
+          }
+        },
+        "errorLog": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "errorCode": {"type": "String"},
+              "errorMessage": {"type": "String"},
+              "stackTrace": {"type": "String"},
+              "occurredAt": {"type": "Date"}
+            }
+          }
+        }
+      }
+    },
+    "performanceMetrics": {
+      "type": "Object",
+      "description": "Chỉ số hiệu suất",
+      "properties": {
+        "responseTime": {
+          "type": "Number",
+          "description": "Thời gian phản hồi (giờ)"
+        },
+        "resolutionTime": {
+          "type": "Number",
+          "description": "Thời gian giải quyết (giờ)"
+        },
+        "customerSatisfaction": {
+          "type": "Number",
+          "min": 1,
+          "max": 5,
+          "description": "Độ hài lòng khách hàng"
+        },
+        "efficiency": {
+          "type": "Number",
+          "description": "Hiệu suất (%)"
+        }
+      }
+    },
+    "financial": {
+      "type": "Object",
+      "description": "Thông tin tài chính",
+      "properties": {
+        "cost": {
+          "type": "Number",
+          "description": "Chi phí (VNĐ)"
+        },
+        "revenue": {
+          "type": "Number",
+          "description": "Doanh thu (VNĐ)"
+        },
+        "invoiceNumber": {
+          "type": "String",
+          "description": "Số hóa đơn"
+        },
+        "paymentStatus": {
+          "type": "String",
+          "enum": ["pending", "paid", "partial", "overdue"],
+          "description": "Trạng thái thanh toán"
+        }
+      }
+    },
+    "outcomes": {
+      "type": "Object",
+      "description": "Kết quả công việc",
+      "properties": {
+        "result": {
+          "type": "String",
+          "enum": ["success", "failure", "partial", "pending"],
+          "description": "Kết quả"
+        },
+        "deliverables": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "name": {"type": "String"},
+              "description": {"type": "String"},
+              "url": {"type": "String"},
+              "deliveredDate": {"type": "Date"}
+            }
+          }
+        },
+        "feedback": {
+          "type": "String",
+          "description": "Phản hồi"
+        },
+        "nextSteps": {
+          "type": "Array",
+          "items": {"type": "String"},
+          "description": "Các bước tiếp theo"
+        }
+      }
+    },
+    "location": {
+      "type": "Object",
+      "description": "Thông tin vị trí",
+      "properties": {
+        "coordinates": {
+          "type": "Object",
+          "properties": {
+            "latitude": {"type": "Number"},
+            "longitude": {"type": "Number"}
+          }
+        },
+        "address": {
+          "type": "String"
+        },
+        "checkInTime": {
+          "type": "Date"
+        },
+        "checkOutTime": {
+          "type": "Date"
+        }
+      }
+    },
+    "attachments": {
+      "type": "Array",
+      "description": "File đính kèm",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "fileName": {"type": "String"},
+          "fileUrl": {"type": "String"},
+          "fileType": {"type": "String"},
+          "fileSize": {"type": "Number"},
+          "uploadedBy": {"type": "ObjectId", "ref": "users"},
+          "uploadedAt": {"type": "Date"}
+        }
+      }
+    },
+    "tags": {
+      "type": "Array",
+      "items": {"type": "String"},
+      "description": "Tags để phân loại"
+    },
+    "visibility": {
+      "type": "String",
+      "enum": ["public", "internal", "restricted"],
+      "default": "internal",
+      "description": "Mức độ hiển thị"
+    },
+    "notes": {
+      "type": "String",
+      "description": "Ghi chú thêm"
+    },
+    "isDeleted": {
+      "type": "Boolean",
+      "default": false,
+      "description": "Đánh dấu xóa mềm"
+    },
+    "metadata": {
+      "type": "Object",
+      "properties": {
+        "createdBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "createdAt": {
+          "type": "Date",
+          "default": "Date.now"
+        },
+        "ipAddress": {
+          "type": "String",
+          "description": "IP người tạo"
+        },
+        "userAgent": {
+          "type": "String",
+          "description": "User agent"
+        },
+        "source": {
+          "type": "String",
+          "enum": ["web", "mobile", "api", "system"],
+          "description": "Nguồn tạo"
+        }
+      }
+    }
+  },
+  "indexes": [
+    {
+      "fields": {"historyType": 1}
+    },
+    {
+      "fields": {"action.performedBy": 1}
+    },
+    {
+      "fields": {"action.performedAt": -1}
+    },
+    {
+      "fields": {"relatedEntities.entityType": 1, "relatedEntities.entityId": 1}
+    },
+    {
+      "fields": {"workDetails.workType": 1}
+    },
+    {
+      "fields": {"workDetails.hospital.hospitalId": 1}
+    },
+    {
+      "fields": {"taskInfo.taskId": 1}
+    },
+    {
+      "fields": {"isDeleted": 1}
+    }
+  ]
+}

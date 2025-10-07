@@ -1,0 +1,251 @@
+{
+  "collectionName": "hospitals",
+  "description": "Collection lưu trữ thông tin bệnh viện",
+  "schema": {
+    "_id": {
+      "type": "ObjectId",
+      "description": "ID duy nhất của bệnh viện"
+    },
+    "hospitalCode": {
+      "type": "String",
+      "required": true,
+      "unique": true,
+      "description": "Mã bệnh viện (VD: BV001)",
+      "example": "BV001"
+    },
+    "hospitalName": {
+      "type": "String",
+      "required": true,
+      "description": "Tên đầy đủ của bệnh viện",
+      "example": "Bệnh viện Đa khoa Trung ương"
+    },
+    "shortName": {
+      "type": "String",
+      "description": "Tên viết tắt",
+      "example": "BVĐKTW"
+    },
+    "hospitalType": {
+      "type": "String",
+      "enum": ["công lập", "tư nhân", "quốc tế", "chuyên khoa"],
+      "required": true,
+      "description": "Loại hình bệnh viện"
+    },
+    "level": {
+      "type": "String",
+      "enum": ["Hạng đặc biệt", "Hạng I", "Hạng II", "Hạng III", "Hạng IV", "Chưa xếp hạng"],
+      "description": "Hạng bệnh viện theo quy định Bộ Y tế"
+    },
+    "address": {
+      "type": "Object",
+      "required": true,
+      "properties": {
+        "street": {
+          "type": "String",
+          "description": "Địa chỉ chi tiết"
+        },
+        "ward": {
+          "type": "String",
+          "description": "Phường/Xã"
+        },
+        "district": {
+          "type": "String",
+          "required": true,
+          "description": "Quận/Huyện"
+        },
+        "city": {
+          "type": "String",
+          "required": true,
+          "description": "Tỉnh/Thành phố"
+        },
+        "zipCode": {
+          "type": "String",
+          "description": "Mã bưu điện"
+        },
+        "coordinates": {
+          "type": "Object",
+          "properties": {
+            "latitude": {"type": "Number"},
+            "longitude": {"type": "Number"}
+          },
+          "description": "Tọa độ địa lý"
+        }
+      }
+    },
+    "contact": {
+      "type": "Object",
+      "properties": {
+        "phone": {
+          "type": "Array",
+          "items": {"type": "String"},
+          "description": "Danh sách số điện thoại"
+        },
+        "email": {
+          "type": "String",
+          "description": "Email chính"
+        },
+        "website": {
+          "type": "String",
+          "description": "Website bệnh viện"
+        },
+        "hotline": {
+          "type": "String",
+          "description": "Đường dây nóng"
+        }
+      }
+    },
+    "director": {
+      "type": "Object",
+      "properties": {
+        "name": {
+          "type": "String",
+          "description": "Tên giám đốc"
+        },
+        "phone": {
+          "type": "String",
+          "description": "Số điện thoại giám đốc"
+        },
+        "email": {
+          "type": "String",
+          "description": "Email giám đốc"
+        }
+      }
+    },
+    "departments": {
+      "type": "Array",
+      "description": "Danh sách khoa/phòng ban",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "departmentId": {"type": "String"},
+          "departmentName": {"type": "String"},
+          "headOfDepartment": {"type": "String"},
+          "contactPhone": {"type": "String"},
+          "contactEmail": {"type": "String"}
+        }
+      }
+    },
+    "capacity": {
+      "type": "Object",
+      "properties": {
+        "totalBeds": {
+          "type": "Number",
+          "description": "Tổng số giường bệnh"
+        },
+        "totalStaff": {
+          "type": "Number",
+          "description": "Tổng số nhân viên"
+        },
+        "totalDoctors": {
+          "type": "Number",
+          "description": "Tổng số bác sĩ"
+        },
+        "totalNurses": {
+          "type": "Number",
+          "description": "Tổng số điều dưỡng"
+        }
+      }
+    },
+    "devices": {
+      "type": "Array",
+      "description": "Danh sách thiết bị đã lắp đặt (reference đến collection devices)",
+      "items": {
+        "type": "ObjectId",
+        "ref": "devices"
+      }
+    },
+    "assignedUsers": {
+      "type": "Array",
+      "description": "Danh sách nhân viên phụ trách (reference đến collection users)",
+      "items": {
+        "type": "ObjectId",
+        "ref": "users"
+      }
+    },
+    "contractInfo": {
+      "type": "Object",
+      "properties": {
+        "contractNumber": {
+          "type": "String",
+          "description": "Số hợp đồng"
+        },
+        "contractDate": {
+          "type": "Date",
+          "description": "Ngày ký hợp đồng"
+        },
+        "contractValue": {
+          "type": "Number",
+          "description": "Giá trị hợp đồng"
+        },
+        "contractStatus": {
+          "type": "String",
+          "enum": ["active", "expired", "pending", "cancelled"],
+          "description": "Trạng thái hợp đồng"
+        },
+        "startDate": {
+          "type": "Date",
+          "description": "Ngày bắt đầu hợp đồng"
+        },
+        "endDate": {
+          "type": "Date",
+          "description": "Ngày kết thúc hợp đồng"
+        }
+      }
+    },
+    "status": {
+      "type": "String",
+      "enum": ["active", "inactive", "pending", "suspended"],
+      "default": "active",
+      "description": "Trạng thái hoạt động"
+    },
+    "tags": {
+      "type": "Array",
+      "items": {"type": "String"},
+      "description": "Tags để phân loại (VD: VIP, Ưu tiên, ...)"
+    },
+    "notes": {
+      "type": "String",
+      "description": "Ghi chú thêm"
+    },
+    "metadata": {
+      "type": "Object",
+      "properties": {
+        "createdBy": {
+          "type": "ObjectId",
+          "ref": "users",
+          "description": "Người tạo"
+        },
+        "createdAt": {
+          "type": "Date",
+          "default": "Date.now",
+          "description": "Thời gian tạo"
+        },
+        "updatedBy": {
+          "type": "ObjectId",
+          "ref": "users",
+          "description": "Người cập nhật cuối"
+        },
+        "updatedAt": {
+          "type": "Date",
+          "default": "Date.now",
+          "description": "Thời gian cập nhật cuối"
+        }
+      }
+    }
+  },
+  "indexes": [
+    {
+      "fields": {"hospitalCode": 1},
+      "options": {"unique": true}
+    },
+    {
+      "fields": {"hospitalName": "text", "shortName": "text"},
+      "options": {"name": "hospital_text_search"}
+    },
+    {
+      "fields": {"address.city": 1, "address.district": 1}
+    },
+    {
+      "fields": {"status": 1}
+    }
+  ]
+}

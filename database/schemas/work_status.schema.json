@@ -1,0 +1,448 @@
+{
+  "collectionName": "work_status",
+  "description": "Collection quản lý trạng thái làm việc với DEV và Bệnh viện",
+  "schema": {
+    "_id": {
+      "type": "ObjectId",
+      "description": "ID duy nhất của trạng thái"
+    },
+    "statusCode": {
+      "type": "String",
+      "required": true,
+      "unique": true,
+      "description": "Mã trạng thái",
+      "example": "WS001"
+    },
+    "relatedEntity": {
+      "type": "Object",
+      "required": true,
+      "description": "Đối tượng liên quan",
+      "properties": {
+        "entityType": {
+          "type": "String",
+          "required": true,
+          "enum": ["hospital", "device", "task", "project"],
+          "description": "Loại đối tượng"
+        },
+        "entityId": {
+          "type": "ObjectId",
+          "required": true,
+          "description": "ID của đối tượng"
+        },
+        "entityName": {
+          "type": "String",
+          "description": "Tên đối tượng để hiển thị nhanh"
+        }
+      }
+    },
+    "workingType": {
+      "type": "String",
+      "required": true,
+      "enum": ["with_dev", "with_hospital", "internal"],
+      "description": "Loại công việc (làm việc với DEV, làm việc với viện, nội bộ)"
+    },
+    "currentStatus": {
+      "type": "Object",
+      "required": true,
+      "properties": {
+        "status": {
+          "type": "String",
+          "required": true,
+          "enum": [
+            "not_started",
+            "in_progress",
+            "pending",
+            "waiting_approval",
+            "approved",
+            "rejected",
+            "completed",
+            "cancelled",
+            "on_hold"
+          ],
+          "description": "Trạng thái hiện tại"
+        },
+        "phase": {
+          "type": "String",
+          "description": "Giai đoạn công việc",
+          "enum": [
+            "requirement_gathering",
+            "analysis",
+            "design",
+            "development",
+            "testing",
+            "deployment",
+            "training",
+            "support",
+            "maintenance"
+          ]
+        },
+        "percentage": {
+          "type": "Number",
+          "min": 0,
+          "max": 100,
+          "description": "Phần trăm hoàn thành"
+        },
+        "priority": {
+          "type": "String",
+          "enum": ["low", "medium", "high", "urgent", "critical"],
+          "default": "medium",
+          "description": "Mức độ ưu tiên"
+        }
+      }
+    },
+    "timeline": {
+      "type": "Object",
+      "properties": {
+        "plannedStartDate": {
+          "type": "Date",
+          "description": "Ngày dự kiến bắt đầu"
+        },
+        "plannedEndDate": {
+          "type": "Date",
+          "description": "Ngày dự kiến kết thúc"
+        },
+        "actualStartDate": {
+          "type": "Date",
+          "description": "Ngày bắt đầu thực tế"
+        },
+        "actualEndDate": {
+          "type": "Date",
+          "description": "Ngày kết thúc thực tế"
+        },
+        "estimatedHours": {
+          "type": "Number",
+          "description": "Số giờ dự kiến"
+        },
+        "actualHours": {
+          "type": "Number",
+          "description": "Số giờ thực tế"
+        }
+      }
+    },
+    "devWorkInfo": {
+      "type": "Object",
+      "description": "Thông tin làm việc với DEV (chỉ dùng khi workingType = 'with_dev')",
+      "properties": {
+        "devTeam": {
+          "type": "String",
+          "description": "Team dev phụ trách"
+        },
+        "devLead": {
+          "type": "ObjectId",
+          "ref": "users",
+          "description": "Dev lead phụ trách"
+        },
+        "repository": {
+          "type": "String",
+          "description": "Link repository"
+        },
+        "branch": {
+          "type": "String",
+          "description": "Branch làm việc"
+        },
+        "ticketNumber": {
+          "type": "String",
+          "description": "Số ticket/issue"
+        },
+        "pullRequests": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "prNumber": {"type": "String"},
+              "prUrl": {"type": "String"},
+              "status": {"type": "String", "enum": ["open", "merged", "closed"]},
+              "createdDate": {"type": "Date"}
+            }
+          }
+        },
+        "techStack": {
+          "type": "Array",
+          "items": {"type": "String"},
+          "description": "Công nghệ sử dụng"
+        }
+      }
+    },
+    "hospitalWorkInfo": {
+      "type": "Object",
+      "description": "Thông tin làm việc với Bệnh viện (chỉ dùng khi workingType = 'with_hospital')",
+      "properties": {
+        "hospitalId": {
+          "type": "ObjectId",
+          "ref": "hospitals",
+          "description": "ID Bệnh viện"
+        },
+        "contactPerson": {
+          "type": "Object",
+          "properties": {
+            "name": {"type": "String"},
+            "position": {"type": "String"},
+            "phone": {"type": "String"},
+            "email": {"type": "String"}
+          }
+        },
+        "workType": {
+          "type": "String",
+          "enum": [
+            "installation",
+            "training",
+            "support",
+            "maintenance",
+            "upgrade",
+            "troubleshooting",
+            "consultation"
+          ],
+          "description": "Loại công việc với viện"
+        },
+        "location": {
+          "type": "String",
+          "description": "Địa điểm làm việc tại viện"
+        },
+        "requirements": {
+          "type": "Array",
+          "items": {"type": "String"},
+          "description": "Yêu cầu từ phía bệnh viện"
+        },
+        "deliverables": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "name": {"type": "String"},
+              "description": {"type": "String"},
+              "dueDate": {"type": "Date"},
+              "status": {"type": "String", "enum": ["pending", "in_progress", "delivered"]}
+            }
+          }
+        }
+      }
+    },
+    "assignees": {
+      "type": "Array",
+      "description": "Danh sách người được phân công",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "userId": {
+            "type": "ObjectId",
+            "ref": "users"
+          },
+          "role": {
+            "type": "String",
+            "enum": ["owner", "assignee", "watcher", "reviewer"],
+            "description": "Vai trò trong công việc"
+          },
+          "assignedDate": {
+            "type": "Date"
+          }
+        }
+      }
+    },
+    "checkpoints": {
+      "type": "Array",
+      "description": "Các mốc kiểm tra",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "name": {
+            "type": "String",
+            "description": "Tên mốc"
+          },
+          "description": {
+            "type": "String"
+          },
+          "dueDate": {
+            "type": "Date"
+          },
+          "completedDate": {
+            "type": "Date"
+          },
+          "status": {
+            "type": "String",
+            "enum": ["pending", "completed", "missed"]
+          },
+          "notes": {
+            "type": "String"
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "Array",
+      "description": "Các công việc phụ thuộc",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "dependencyId": {
+            "type": "ObjectId",
+            "ref": "work_status"
+          },
+          "dependencyType": {
+            "type": "String",
+            "enum": ["blocks", "blocked_by", "relates_to"],
+            "description": "Loại phụ thuộc"
+          },
+          "description": {
+            "type": "String"
+          }
+        }
+      }
+    },
+    "communications": {
+      "type": "Array",
+      "description": "Lịch sử trao đổi",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "date": {"type": "Date"},
+          "type": {"type": "String", "enum": ["email", "phone", "meeting", "chat", "ticket"]},
+          "subject": {"type": "String"},
+          "content": {"type": "String"},
+          "participants": {
+            "type": "Array",
+            "items": {"type": "String"}
+          },
+          "attachments": {
+            "type": "Array",
+            "items": {
+              "type": "Object",
+              "properties": {
+                "name": {"type": "String"},
+                "url": {"type": "String"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "Array",
+      "description": "Rủi ro và vấn đề",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "type": {
+            "type": "String",
+            "enum": ["risk", "issue"],
+            "description": "Loại (rủi ro hoặc vấn đề)"
+          },
+          "severity": {
+            "type": "String",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "description": {
+            "type": "String"
+          },
+          "mitigation": {
+            "type": "String",
+            "description": "Biện pháp giảm thiểu"
+          },
+          "status": {
+            "type": "String",
+            "enum": ["identified", "analyzing", "resolved", "accepted"]
+          },
+          "identifiedDate": {
+            "type": "Date"
+          },
+          "resolvedDate": {
+            "type": "Date"
+          }
+        }
+      }
+    },
+    "budget": {
+      "type": "Object",
+      "properties": {
+        "estimatedCost": {
+          "type": "Number",
+          "description": "Chi phí dự kiến (VNĐ)"
+        },
+        "actualCost": {
+          "type": "Number",
+          "description": "Chi phí thực tế (VNĐ)"
+        },
+        "costBreakdown": {
+          "type": "Array",
+          "items": {
+            "type": "Object",
+            "properties": {
+              "category": {"type": "String"},
+              "amount": {"type": "Number"},
+              "description": {"type": "String"}
+            }
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "Array",
+      "items": {
+        "type": "Object",
+        "properties": {
+          "name": {"type": "String"},
+          "url": {"type": "String"},
+          "type": {
+            "type": "String",
+            "enum": ["requirement", "design", "report", "contract", "other"]
+          },
+          "uploadedBy": {"type": "ObjectId", "ref": "users"},
+          "uploadedDate": {"type": "Date"}
+        }
+      }
+    },
+    "tags": {
+      "type": "Array",
+      "items": {"type": "String"},
+      "description": "Tags để phân loại"
+    },
+    "notes": {
+      "type": "String",
+      "description": "Ghi chú chung"
+    },
+    "metadata": {
+      "type": "Object",
+      "properties": {
+        "createdBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "createdAt": {
+          "type": "Date",
+          "default": "Date.now"
+        },
+        "updatedBy": {
+          "type": "ObjectId",
+          "ref": "users"
+        },
+        "updatedAt": {
+          "type": "Date",
+          "default": "Date.now"
+        }
+      }
+    }
+  },
+  "indexes": [
+    {
+      "fields": {"statusCode": 1},
+      "options": {"unique": true}
+    },
+    {
+      "fields": {"workingType": 1}
+    },
+    {
+      "fields": {"currentStatus.status": 1}
+    },
+    {
+      "fields": {"currentStatus.priority": 1}
+    },
+    {
+      "fields": {"relatedEntity.entityType": 1, "relatedEntity.entityId": 1}
+    },
+    {
+      "fields": {"assignees.userId": 1}
+    },
+    {
+      "fields": {"timeline.plannedStartDate": 1}
+    }
+  ]
+}
