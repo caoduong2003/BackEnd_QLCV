@@ -1,0 +1,640 @@
+{
+  "hospitals": [
+    {
+      "_id": "64a1b2c3d4e5f6789abcdef0",
+      "hospitalId": "BV001",
+      "name": "Bệnh viện Đa khoa Thành phố",
+      "address": {
+        "street": "123 Đường Lê Lợi",
+        "ward": "Phường Bến Nghé",
+        "district": "Quận 1",
+        "city": "Thành phố Hồ Chí Minh",
+        "province": "Hồ Chí Minh",
+        "zipCode": "70000"
+      },
+      "contactInfo": {
+        "phone": "028-38291234",
+        "email": "info@bvdktphcm.vn",
+        "website": "https://bvdktphcm.vn",
+        "fax": "028-38291235"
+      },
+      "hospitalInfo": {
+        "type": "public",
+        "level": "I",
+        "bedCount": 500,
+        "departments": ["Khoa Nội", "Khoa Ngoại", "Khoa Sản", "Khoa Nhi", "Khoa Cấp cứu"],
+        "establishedDate": "1975-04-30T00:00:00Z",
+        "licenseNumber": "BYT-001-2020"
+      },
+      "contractInfo": {
+        "contractId": "CT-BV001-2024",
+        "startDate": "2024-01-01T00:00:00Z",
+        "endDate": "2024-12-31T23:59:59Z",
+        "status": "active",
+        "servicePackage": "Premium"
+      },
+      "technicalContact": {
+        "primaryContactId": "64a1b2c3d4e5f6789abcdef1",
+        "secondaryContactId": "64a1b2c3d4e5f6789abcdef2",
+        "emergencyContact": "0909123456"
+      },
+      "status": "active",
+      "notes": "Bệnh viện hạng I, có đầy đủ trang thiết bị hiện đại",
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2024-10-07T00:00:00Z",
+      "createdBy": "64a1b2c3d4e5f6789abcdef1",
+      "updatedBy": "64a1b2c3d4e5f6789abcdef1"
+    },
+    {
+      "_id": "64a1b2c3d4e5f6789abcdef3",
+      "hospitalId": "BV002",
+      "name": "Bệnh viện Chuyên khoa Tim mạch",
+      "address": {
+        "street": "456 Đường Nguyễn Thị Minh Khai",
+        "ward": "Phường Đa Kao",
+        "district": "Quận 1",
+        "city": "Thành phố Hồ Chí Minh",
+        "province": "Hồ Chí Minh",
+        "zipCode": "70000"
+      },
+      "contactInfo": {
+        "phone": "028-38295678",
+        "email": "info@bvtimmach.vn",
+        "website": "https://bvtimmach.vn",
+        "fax": "028-38295679"
+      },
+      "hospitalInfo": {
+        "type": "specialized",
+        "level": "special",
+        "bedCount": 200,
+        "departments": ["Khoa Tim mạch", "Khoa Phẫu thuật Tim", "Khoa Hồi sức"],
+        "establishedDate": "1990-05-15T00:00:00Z",
+        "licenseNumber": "BYT-002-2020"
+      },
+      "contractInfo": {
+        "contractId": "CT-BV002-2024",
+        "startDate": "2024-01-01T00:00:00Z",
+        "endDate": "2024-12-31T23:59:59Z",
+        "status": "active",
+        "servicePackage": "Standard"
+      },
+      "technicalContact": {
+        "primaryContactId": "64a1b2c3d4e5f6789abcdef2",
+        "secondaryContactId": "64a1b2c3d4e5f6789abcdef4",
+        "emergencyContact": "0909654321"
+      },
+      "status": "active",
+      "notes": "Bệnh viện chuyên khoa tim mạch hàng đầu",
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2024-10-07T00:00:00Z",
+      "createdBy": "64a1b2c3d4e5f6789abcdef1",
+      "updatedBy": "64a1b2c3d4e5f6789abcdef1"
+    }
+  ],
+  "users": [
+    {
+      "_id": "64a1b2c3d4e5f6789abcdef1",
+      "userId": "SP001",
+      "username": "admin.nguyen",
+      "email": "admin.nguyen@company.vn",
+      "password": "$2b$10$hashedpassword123",
+      "personalInfo": {
+        "firstName": "Văn",
+        "lastName": "Nguyễn",
+        "fullName": "Nguyễn Văn Admin",
+        "phone": "0901234567",
+        "avatar": "https://example.com/avatars/admin.jpg",
+        "dateOfBirth": "1985-03-15T00:00:00Z",
+        "address": {
+          "street": "789 Đường Cách Mạng Tháng 8",
+          "ward": "Phường 5",
+          "district": "Quận 3",
+          "city": "Thành phố Hồ Chí Minh",
+          "province": "Hồ Chí Minh"
+        }
+      },
+      "role": "sp_admin",
+      "permissions": ["all"],
+      "department": "IT",
+      "position": "System Administrator",
+      "employeeInfo": {
+        "employeeId": "EMP001",
+        "startDate": "2020-01-01T00:00:00Z",
+        "salary": 25000000,
+        "workingHours": {
+          "start": "08:00",
+          "end": "17:00",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday"]
+        }
+      },
+      "assignedHospitals": ["64a1b2c3d4e5f6789abcdef0", "64a1b2c3d4e5f6789abcdef3"],
+      "skills": ["System Administration", "Network Management", "Database Management"],
+      "certifications": [
+        {
+          "name": "MongoDB Certified Developer",
+          "issuer": "MongoDB Inc.",
+          "issueDate": "2023-06-01T00:00:00Z",
+          "expiryDate": "2026-06-01T00:00:00Z"
+        }
+      ],
+      "status": "active",
+      "lastLogin": "2024-10-07T08:00:00Z",
+      "createdAt": "2020-01-01T00:00:00Z",
+      "updatedAt": "2024-10-07T00:00:00Z",
+      "createdBy": "64a1b2c3d4e5f6789abcdef1",
+      "updatedBy": "64a1b2c3d4e5f6789abcdef1"
+    },
+    {
+      "_id": "64a1b2c3d4e5f6789abcdef2",
+      "userId": "TK001",
+      "username": "tech.tran",
+      "email": "tech.tran@company.vn",
+      "password": "$2b$10$hashedpassword456",
+      "personalInfo": {
+        "firstName": "Minh",
+        "lastName": "Trần",
+        "fullName": "Trần Minh Kỹ thuật",
+        "phone": "0907654321",
+        "avatar": "https://example.com/avatars/tech.jpg",
+        "dateOfBirth": "1990-07-20T00:00:00Z",
+        "address": {
+          "street": "321 Đường Võ Văn Tần",
+          "ward": "Phường 6",
+          "district": "Quận 3",
+          "city": "Thành phố Hồ Chí Minh",
+          "province": "Hồ Chí Minh"
+        }
+      },
+      "role": "employee",
+      "permissions": ["device_management", "work_status_update", "task_create"],
+      "department": "Technical Support",
+      "position": "Technical Specialist",
+      "employeeInfo": {
+        "employeeId": "EMP002",
+        "startDate": "2021-03-01T00:00:00Z",
+        "salary": 18000000,
+        "workingHours": {
+          "start": "08:00",
+          "end": "17:00",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday"]
+        }
+      },
+      "assignedHospitals": ["64a1b2c3d4e5f6789abcdef0"],
+      "skills": ["Hardware Installation", "Software Support", "Customer Service"],
+      "certifications": [
+        {
+          "name": "CompTIA A+",
+          "issuer": "CompTIA",
+          "issueDate": "2022-03-15T00:00:00Z",
+          "expiryDate": "2025-03-15T00:00:00Z"
+        }
+      ],
+      "status": "active",
+      "lastLogin": "2024-10-07T07:30:00Z",
+      "createdAt": "2021-03-01T00:00:00Z",
+      "updatedAt": "2024-10-07T00:00:00Z",
+      "createdBy": "64a1b2c3d4e5f6789abcdef1",
+      "updatedBy": "64a1b2c3d4e5f6789abcdef1"
+    }
+  ],
+  "devices": [
+    {
+      "_id": "64a1b2c3d4e5f6789abcdef5",
+      "deviceId": "KIOSK001",
+      "serialNumber": "KS32-001-2024",
+      "deviceType": "KIOSK_32INCH",
+      "model": "TouchScreen Pro 32",
+      "manufacturer": "TechViet Solutions",
+      "specifications": {
+        "screenSize": "32inch",
+        "resolution": "1920x1080",
+        "os": "Android 11",
+        "cpu": "Snapdragon 660",
+        "ram": "4GB",
+        "storage": "64GB",
+        "connectivity": ["wifi", "ethernet", "bluetooth"]
+      },
+      "location": {
+        "hospitalId": "64a1b2c3d4e5f6789abcdef0",
+        "department": "Khoa Cấp cứu",
+        "room": "Phòng chờ A",
+        "floor": "Tầng 1",
+        "coordinates": {
+          "x": 10.5,
+          "y": 15.2
+        }
+      },
+      "installation": {
+        "installedDate": "2024-02-15T00:00:00Z",
+        "installedBy": "64a1b2c3d4e5f6789abcdef2",
+        "warrantyStartDate": "2024-02-15T00:00:00Z",
+        "warrantyEndDate": "2027-02-15T00:00:00Z",
+        "maintenanceSchedule": "quarterly"
+      },
+      "status": "active",
+      "healthStatus": {
+        "lastPing": "2024-10-07T08:00:00Z",
+        "uptime": 15552000,
+        "cpuUsage": 25.5,
+        "memoryUsage": 60.2,
+        "diskUsage": 45.8,
+        "temperature": 42.3
+      },
+      "software": {
+        "currentVersion": "v2.1.3",
+        "lastUpdate": "2024-09-15T00:00:00Z",
+        "availableUpdates": ["v2.1.4"]
+      },
+      "assignedTo": "64a1b2c3d4e5f6789abcdef2",
+      "notes": "Thiết bị hoạt động ổn định, cần cập nhật phần mềm",
+      "createdAt": "2024-02-15T00:00:00Z",
+      "updatedAt": "2024-10-07T00:00:00Z",
+      "createdBy": "64a1b2c3d4e5f6789abcdef2",
+      "updatedBy": "64a1b2c3d4e5f6789abcdef2"
+    },
+    {
+      "_id": "64a1b2c3d4e5f6789abcdef6",
+      "deviceId": "KIOSK002",
+      "serialNumber": "KS27-002-2024",
+      "deviceType": "KIOSK_27INCH",
+      "model": "TouchScreen Lite 27",
+      "manufacturer": "TechViet Solutions",
+      "specifications": {
+        "screenSize": "27inch",
+        "resolution": "1920x1080",
+        "os": "Android 11",
+        "cpu": "Snapdragon 450",
+        "ram": "3GB",
+        "storage": "32GB",
+        "connectivity": ["wifi", "bluetooth"]
+      },
+      "location": {
+        "hospitalId": "64a1b2c3d4e5f6789abcdef3",
+        "department": "Khoa Tim mạch",
+        "room": "Phòng khám 1",
+        "floor": "Tầng 2",
+        "coordinates": {
+          "x": 5.0,
+          "y": 8.5
+        }
+      },
+      "installation": {
+        "installedDate": "2024-03-01T00:00:00Z",
+        "installedBy": "64a1b2c3d4e5f6789abcdef2",
+        "warrantyStartDate": "2024-03-01T00:00:00Z",
+        "warrantyEndDate": "2027-03-01T00:00:00Z",
+        "maintenanceSchedule": "quarterly"
+      },
+      "status": "maintenance",
+      "healthStatus": {
+        "lastPing": "2024-10-06T16:30:00Z",
+        "uptime": 14256000,
+        "cpuUsage": 15.2,
+        "memoryUsage": 45.8,
+        "diskUsage": 38.2,
+        "temperature": 38.7
+      },
+      "software": {
+        "currentVersion": "v2.1.2",
+        "lastUpdate": "2024-08-20T00:00:00Z",
+        "availableUpdates": ["v2.1.3", "v2.1.4"]
+      },
+      "assignedTo": "64a1b2c3d4e5f6789abcdef2",
+      "notes": "Đang bảo trì định kỳ, cần cập nhật phần mềm và kiểm tra màn hình",
+      "createdAt": "2024-03-01T00:00:00Z",
+      "updatedAt": "2024-10-06T16:30:00Z",
+      "createdBy": "64a1b2c3d4e5f6789abcdef2",
+      "updatedBy": "64a1b2c3d4e5f6789abcdef2"
+    }
+  ],
+  "work_statuses": [
+    {
+      "_id": "64a1b2c3d4e5f6789abcdef7",
+      "statusId": "WS001",
+      "userId": "64a1b2c3d4e5f6789abcdef2",
+      "hospitalId": "64a1b2c3d4e5f6789abcdef0",
+      "deviceId": "64a1b2c3d4e5f6789abcdef5",
+      "workType": "HOSPITAL_WORK",
+      "status": "working",
+      "priority": "normal",
+      "workDetails": {
+        "title": "Cập nhật phần mềm KIOSK001",
+        "description": "Cập nhật phần mềm từ v2.1.3 lên v2.1.4 và kiểm tra tính năng mới",
+        "category": "maintenance",
+        "estimatedHours": 2,
+        "actualHours": 0
+      },
+      "timeline": {
+        "startDate": "2024-10-07T08:00:00Z",
+        "endDate": "2024-10-07T10:00:00Z",
+        "estimatedCompletionDate": "2024-10-07T10:00:00Z"
+      },
+      "location": {
+        "isOnSite": true,
+        "address": "123 Đường Lê Lợi, Phường Bến Nghé, Quận 1, TP.HCM",
+        "coordinates": {
+          "latitude": 10.7769,
+          "longitude": 106.7009
+        }
+      },
+      "team": {
+        "leaderId": "64a1b2c3d4e5f6789abcdef2",
+        "memberIds": ["64a1b2c3d4e5f6789abcdef2"],
+        "externalContractors": []
+      },
+      "progress": {
+        "percentage": 25,
+        "milestones": [
+          {
+            "name": "Backup dữ liệu",
+            "description": "Sao lưu dữ liệu hiện tại trước khi cập nhật",
+            "dueDate": "2024-10-07T08:30:00Z",
+            "completedDate": "2024-10-07T08:25:00Z",
+            "status": "completed"
+          },
+          {
+            "name": "Cập nhật phần mềm",
+            "description": "Thực hiện cập nhật lên phiên bản mới",
+            "dueDate": "2024-10-07T09:30:00Z",
+            "status": "pending"
+          },
+          {
+            "name": "Kiểm tra tính năng",
+            "description": "Test các tính năng sau khi cập nhật",
+            "dueDate": "2024-10-07T10:00:00Z",
+            "status": "pending"
+          }
+        ]
+      },
+      "resources": {
+        "requiredTools": ["Laptop", "USB Cable", "Software Package"],
+        "requiredMaterials": [],
+        "budget": 0,
+        "actualCost": 0
+      },
+      "notes": "Cập nhật phần mềm định kỳ theo kế hoạch bảo trì",
+      "attachments": [],
+      "createdAt": "2024-10-07T07:00:00Z",
+      "updatedAt": "2024-10-07T08:25:00Z",
+      "createdBy": "64a1b2c3d4e5f6789abcdef2",
+      "updatedBy": "64a1b2c3d4e5f6789abcdef2"
+    }
+  ],
+  "work_history": [
+    {
+      "_id": "64a1b2c3d4e5f6789abcdef8",
+      "historyId": "WH001",
+      "workStatusId": "64a1b2c3d4e5f6789abcdef7",
+      "userId": "64a1b2c3d4e5f6789abcdef2",
+      "hospitalId": "64a1b2c3d4e5f6789abcdef0",
+      "deviceId": "64a1b2c3d4e5f6789abcdef5",
+      "action": "created",
+      "actionDetails": {
+        "previousValue": null,
+        "newValue": {
+          "status": "working",
+          "priority": "normal"
+        },
+        "changedFields": ["status", "priority"],
+        "reason": "Bắt đầu công việc cập nhật phần mềm"
+      },
+      "workSession": {
+        "checkInTime": "2024-10-07T08:00:00Z",
+        "location": {
+          "checkInLocation": {
+            "latitude": 10.7769,
+            "longitude": 106.7009,
+            "address": "Bệnh viện Đa khoa Thành phố"
+          }
+        }
+      },
+      "workCompleted": {
+        "tasksCompleted": ["Backup dữ liệu"],
+        "issuesEncountered": [],
+        "solutionsApplied": [],
+        "qualityRating": 0,
+        "clientFeedback": ""
+      },
+      "media": {
+        "photos": [
+          {
+            "url": "https://example.com/photos/checkin_001.jpg",
+            "caption": "Check-in tại bệnh viện",
+            "timestamp": "2024-10-07T08:00:00Z"
+          }
+        ],
+        "videos": [],
+        "documents": []
+      },
+      "timestamp": "2024-10-07T08:00:00Z",
+      "createdBy": "64a1b2c3d4e5f6789abcdef2",
+      "ipAddress": "192.168.1.100",
+      "userAgent": "Mobile App v1.2.3"
+    }
+  ],
+  "dev_tasks": [
+    {
+      "_id": "64a1b2c3d4e5f6789abcdef9",
+      "taskId": "DEV001",
+      "title": "Thêm tính năng đăng ký khám online",
+      "description": "Phát triển tính năng cho phép bệnh nhân đăng ký khám bệnh trực tuyến qua KIOSK",
+      "taskType": "feature",
+      "priority": "high",
+      "status": "in_progress",
+      "requester": {
+        "userId": "64a1b2c3d4e5f6789abcdef1",
+        "hospitalId": "64a1b2c3d4e5f6789abcdef0",
+        "requestDate": "2024-10-01T00:00:00Z",
+        "contactInfo": {
+          "phone": "0901234567",
+          "email": "admin.nguyen@company.vn",
+          "preferredContactMethod": "email"
+        }
+      },
+      "assignment": {
+        "assignedTo": "64a1b2c3d4e5f6789abcdef1",
+        "assignedBy": "64a1b2c3d4e5f6789abcdef1",
+        "assignedDate": "2024-10-02T00:00:00Z",
+        "teamMembers": ["64a1b2c3d4e5f6789abcdef1"],
+        "estimatedHours": 40,
+        "actualHours": 15
+      },
+      "technical": {
+        "affectedSystems": ["kiosk_app", "backend_api", "database"],
+        "affectedDevices": ["64a1b2c3d4e5f6789abcdef5"],
+        "environment": "development",
+        "reproductionSteps": [],
+        "expectedBehavior": "Bệnh nhân có thể đăng ký khám bệnh qua giao diện KIOSK",
+        "actualBehavior": "",
+        "errorMessages": [],
+        "logFiles": []
+      },
+      "timeline": {
+        "requestedDate": "2024-10-01T00:00:00Z",
+        "expectedCompletionDate": "2024-10-15T00:00:00Z",
+        "actualStartDate": "2024-10-02T00:00:00Z",
+        "lastUpdated": "2024-10-07T00:00:00Z"
+      },
+      "testing": {
+        "testingRequired": true,
+        "testingEnvironment": "staging",
+        "testCases": [
+          {
+            "description": "Đăng ký khám bệnh thành công",
+            "expectedResult": "Hệ thống tạo phiếu khám và gửi thông báo",
+            "actualResult": "",
+            "status": "pending",
+            "testedBy": null,
+            "testedDate": null
+          }
+        ],
+        "userAcceptanceTest": {
+          "required": true,
+          "status": "pending",
+          "testedBy": null,
+          "testedDate": null,
+          "feedback": ""
+        }
+      },
+      "resolution": {
+        "solution": "",
+        "codeChanges": [],
+        "deploymentNotes": "",
+        "rollbackPlan": ""
+      },
+      "communication": {
+        "comments": [
+          {
+            "commentId": "C001",
+            "userId": "64a1b2c3d4e5f6789abcdef1",
+            "comment": "Đã hoàn thành 40% tính năng, đang phát triển giao diện người dùng",
+            "timestamp": "2024-10-07T00:00:00Z",
+            "isInternal": false
+          }
+        ],
+        "statusUpdates": [
+          {
+            "previousStatus": "open",
+            "newStatus": "in_progress",
+            "reason": "Bắt đầu phát triển tính năng",
+            "updatedBy": "64a1b2c3d4e5f6789abcdef1",
+            "timestamp": "2024-10-02T00:00:00Z"
+          }
+        ]
+      },
+      "attachments": [
+        {
+          "fileName": "UI_Mockup.pdf",
+          "fileUrl": "https://example.com/files/UI_Mockup.pdf",
+          "fileType": "pdf",
+          "fileSize": 2048000,
+          "uploadedBy": "64a1b2c3d4e5f6789abcdef1",
+          "uploadedAt": "2024-10-01T00:00:00Z",
+          "description": "Mockup giao diện đăng ký khám bệnh"
+        }
+      ],
+      "relatedTasks": [],
+      "tags": ["feature", "kiosk", "patient-registration"],
+      "createdAt": "2024-10-01T00:00:00Z",
+      "updatedAt": "2024-10-07T00:00:00Z",
+      "createdBy": "64a1b2c3d4e5f6789abcdef1",
+      "updatedBy": "64a1b2c3d4e5f6789abcdef1"
+    },
+    {
+      "_id": "64a1b2c3d4e5f6789abcdefa",
+      "taskId": "DEV002",
+      "title": "Sửa lỗi màn hình KIOSK bị đơ",
+      "description": "KIOSK002 thỉnh thoảng bị đơ màn hình, cần điều tra và sửa lỗi",
+      "taskType": "bug_fix",
+      "priority": "urgent",
+      "status": "open",
+      "requester": {
+        "userId": "64a1b2c3d4e5f6789abcdef2",
+        "hospitalId": "64a1b2c3d4e5f6789abcdef3",
+        "requestDate": "2024-10-06T00:00:00Z",
+        "contactInfo": {
+          "phone": "0907654321",
+          "email": "tech.tran@company.vn",
+          "preferredContactMethod": "phone"
+        }
+      },
+      "assignment": {
+        "assignedTo": null,
+        "assignedBy": null,
+        "assignedDate": null,
+        "teamMembers": [],
+        "estimatedHours": 8,
+        "actualHours": 0
+      },
+      "technical": {
+        "affectedSystems": ["kiosk_app"],
+        "affectedDevices": ["64a1b2c3d4e5f6789abcdef6"],
+        "environment": "production",
+        "reproductionSteps": [
+          "Sử dụng KIOSK trong 30 phút liên tục",
+          "Thực hiện nhiều thao tác chạm liên tiếp",
+          "Màn hình sẽ bị đơ sau khoảng 20-30 phút"
+        ],
+        "expectedBehavior": "KIOSK hoạt động ổn định không bị đơ",
+        "actualBehavior": "Màn hình bị đơ, không phản hồi thao tác chạm",
+        "errorMessages": ["TouchScreen timeout", "Memory allocation failed"],
+        "logFiles": [
+          {
+            "fileName": "kiosk002_error.log",
+            "fileUrl": "https://example.com/logs/kiosk002_error.log",
+            "timestamp": "2024-10-06T14:30:00Z"
+          }
+        ]
+      },
+      "timeline": {
+        "requestedDate": "2024-10-06T00:00:00Z",
+        "expectedCompletionDate": "2024-10-08T00:00:00Z",
+        "lastUpdated": "2024-10-06T00:00:00Z"
+      },
+      "testing": {
+        "testingRequired": true,
+        "testingEnvironment": "staging",
+        "testCases": [],
+        "userAcceptanceTest": {
+          "required": true,
+          "status": "pending"
+        }
+      },
+      "resolution": {
+        "solution": "",
+        "codeChanges": [],
+        "deploymentNotes": "",
+        "rollbackPlan": ""
+      },
+      "communication": {
+        "comments": [
+          {
+            "commentId": "C002",
+            "userId": "64a1b2c3d4e5f6789abcdef2",
+            "comment": "Lỗi xảy ra thường xuyên vào buổi chiều khi có nhiều bệnh nhân sử dụng",
+            "timestamp": "2024-10-06T15:00:00Z",
+            "isInternal": false
+          }
+        ],
+        "statusUpdates": []
+      },
+      "attachments": [
+        {
+          "fileName": "error_screenshot.png",
+          "fileUrl": "https://example.com/files/error_screenshot.png",
+          "fileType": "png",
+          "fileSize": 1024000,
+          "uploadedBy": "64a1b2c3d4e5f6789abcdef2",
+          "uploadedAt": "2024-10-06T15:00:00Z",
+          "description": "Screenshot màn hình lỗi"
+        }
+      ],
+      "relatedTasks": [],
+      "tags": ["bug", "kiosk", "urgent", "touchscreen"],
+      "createdAt": "2024-10-06T00:00:00Z",
+      "updatedAt": "2024-10-06T15:00:00Z",
+      "createdBy": "64a1b2c3d4e5f6789abcdef2",
+      "updatedBy": "64a1b2c3d4e5f6789abcdef2"
+    }
+  ]
+}

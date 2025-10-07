@@ -1,0 +1,27 @@
+{
+  "name": "work-management-database",
+  "version": "1.0.0",
+  "description": "Database schema và dữ liệu mẫu cho phần mềm quản lý làm việc kết hợp To-Do Task và CRM",
+  "main": "import_sample_data.js",
+  "scripts": {
+    "setup": "node import_sample_data.js",
+    "test-connection": "node test_connection.js"
+  },
+  "keywords": [
+    "mongodb",
+    "nosql",
+    "database",
+    "crm",
+    "todo",
+    "task-management",
+    "hospital-management"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "mongodb": "^6.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}
