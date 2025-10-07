@@ -1,0 +1,31 @@
+{
+  "name": "work-management-crm-database",
+  "version": "1.0.0",
+  "description": "Database schemas cho hệ thống quản lý công việc & CRM",
+  "main": "index.js",
+  "scripts": {
+    "db:setup": "node examples/mongodb_setup.js setup",
+    "db:seed": "node examples/mongodb_setup.js seed",
+    "db:drop": "node examples/mongodb_setup.js drop",
+    "db:reset": "node examples/mongodb_setup.js reset"
+  },
+  "keywords": [
+    "mongodb",
+    "database",
+    "schema",
+    "crm",
+    "task-management",
+    "hospital-management"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  },
+  "devDependencies": {
+    "mongoose": "^8.1.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
